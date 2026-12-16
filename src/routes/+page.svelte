@@ -1,4 +1,7 @@
 <script>
+  import { redes } from '#lib/config.js';
+  import Icono from '#lib/components/Icono.svelte';
+
   const mensajes = [
     'Bienvenido a mi página',
     'Estudiante de comercio electrónico',
@@ -8,7 +11,7 @@
   // Se duplica para que el bucle no tenga saltos
   const cinta = [...mensajes, ...mensajes];
 
-  const bloques = [
+  const paginas = [
     {
       titulo: 'Sobre mí',
       texto: 'Quién soy, qué estudio y qué tecnologías uso.',
@@ -24,6 +27,17 @@
       texto: '¿Una idea o una colaboración? Escríbeme.',
       enlace: '/contacto'
     }
+  ];
+
+  const bloques = [
+    ...paginas,
+    ...redes.map((r) => ({
+      titulo: r.nombre,
+      texto: r.texto,
+      enlace: r.url,
+      externo: r.externo,
+      icono: r.id
+    }))
   ];
 </script>
 
@@ -54,13 +68,25 @@
     </p>
   </section>
 
-  <section class="grid gap-8 sm:grid-cols-3" aria-label="Secciones">
+  <section class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-label="Secciones">
     {#each bloques as bloque}
-      <a href={bloque.enlace} class="caja bloque">
-        <h2 class="barra">{bloque.titulo}</h2>
+      <a
+        href={bloque.enlace}
+        target={bloque.externo ? '_blank' : undefined}
+        rel={bloque.externo ? 'noopener noreferrer' : undefined}
+        class="caja bloque"
+      >
+        <h2 class="barra flex items-center gap-3">
+          {#if bloque.icono}
+            <Icono nombre={bloque.icono} clase="size-5 shrink-0" />
+          {/if}
+          {bloque.titulo}
+        </h2>
         <div class="p-6">
           <p>{bloque.texto}</p>
-          <span class="boton-brillo boton-chico mt-6">Entrar</span>
+          <span class="boton-brillo boton-chico mt-6">
+            {bloque.externo ? 'Abrir' : 'Entrar'}
+          </span>
         </div>
       </a>
     {/each}
