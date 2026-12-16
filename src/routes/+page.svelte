@@ -63,7 +63,7 @@
     <h1 class="nombre font-pixel text-[3rem] leading-none text-amarillo sm:text-[8rem]">
       KHAEL
     </h1>
-    <p class="mt-10 max-w-xl text-3xl text-white">
+    <p class="mt-10 max-w-xl text-3xl text-white [text-shadow:2px_2px_0_#0b1f6b]">
       19 años, de Panamá. Estudio comercio electrónico y construyo cosas para la web.
     </p>
   </section>

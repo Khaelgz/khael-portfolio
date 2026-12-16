@@ -3,6 +3,8 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import Opener from '#lib/components/Opener.svelte';
+	import Fondo from '#lib/components/Fondo.svelte';
+	import Crt from '#lib/components/Crt.svelte';
 
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
@@ -16,9 +18,13 @@
 />
 </svelte:head>
 
+<Fondo />
+
 <Opener />
 
 <Header />
 
 {@render children()}
+
+<Crt />
 

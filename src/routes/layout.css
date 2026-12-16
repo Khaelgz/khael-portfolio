@@ -17,12 +17,7 @@
     font-size: 1.5rem;
     line-height: 1.3;
     color: var(--color-azul-oscuro);
-    background-color: var(--color-azul);
-    /* cuadrícula sutil, como los fondos de 2007 */
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 2px, transparent 2px);
-    background-size: 32px 32px;
+    background-color: var(--color-noche);;
   }
 
   a:focus-visible {
