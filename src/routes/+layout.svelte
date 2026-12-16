@@ -2,6 +2,7 @@
     import Header from '#lib/components/Header.svelte';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import Opener from '#lib/components/Opener.svelte';
 
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
@@ -14,6 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet"
 />
 </svelte:head>
+
+<Opener />
 
 <Header />
 

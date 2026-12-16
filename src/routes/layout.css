@@ -5,6 +5,8 @@
   --color-azul-oscuro: #0b1f6b;
   --color-amarillo: #ffd21f;
   --color-crema: #fff7cf;
+  --color-verde: #39ff14;
+  --color-noche: #050d2e;
   --font-pixel: 'Press Start 2P', monospace;
   --font-cuerpo: 'VT323', monospace;
 }
@@ -122,6 +124,33 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cinta {
+    animation: none;
+  }
+}
+
+/* Barra de carga con bloques, estilo retro */
+.barra-carga {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-verde) 0 12px,
+    transparent 12px 16px
+  );
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.6);
+}
+
+/* Cursor parpadeante */
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor {
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
     animation: none;
   }
 }
