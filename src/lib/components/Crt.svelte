@@ -1,6 +1,7 @@
 <div class="crt" aria-hidden="true">
   <div class="lineas"></div>
   <div class="barrido"></div>
+  <div class="banda"></div>
   <div class="ruido"></div>
   <div class="brillo"></div>
   <div class="vineta"></div>
@@ -36,10 +37,10 @@
     background: linear-gradient(
       to bottom,
       transparent,
-      rgba(255, 255, 255, 0.07) 50%,
+      rgba(255, 255, 255, 0.12) 50%,
       transparent
     );
-    animation: barrido 8s linear infinite;
+    animation: barrido 5s linear infinite;
   }
 
   /* Estática */
@@ -97,13 +98,44 @@
     }
   }
 
+    /* Línea de interferencia que salta de lugar */
+  .banda {
+    inset: auto 0 auto 0;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 0 10px rgba(37, 232, 255, 0.5),
+      0 0 10px rgba(255, 79, 216, 0.5);
+    animation: banda 3s steps(1) infinite;
+  }
+
+  @keyframes banda {
+    0% {
+      top: 10%;
+    }
+    20% {
+      top: 70%;
+    }
+    40% {
+      top: 35%;
+    }
+    60% {
+      top: 90%;
+    }
+    80% {
+      top: 20%;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .barrido,
+    .banda,
     .ruido,
     .brillo {
       animation: none;
     }
-    .barrido {
+    .barrido,
+    .banda {
       display: none;
     }
   }
