@@ -1,4 +1,5 @@
 <script>
+    import Header from '#lib/components/Header.svelte';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 
@@ -10,4 +11,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+<Header />
+
 {@render children()}
+
