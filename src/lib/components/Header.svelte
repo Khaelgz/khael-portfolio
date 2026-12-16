@@ -1,9 +1,11 @@
-<header class="mx-auto flex max-w-4xl items-center justify-between px-6 py-6">
-  <a href="/" class="text-xl font-bold">K</a>
+<header class="border-b-4 border-amarillo bg-azul-oscuro">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+    <a href="/" class="font-pixel text-xl text-amarillo">K</a>
 
-  <nav class="flex gap-6 text-gray-600">
-    <a href="/#sobre-mi" class="hover:text-blue-600">Sobre mí</a>
-    <a href="/#proyectos" class="hover:text-blue-600">Proyectos</a>
-    <a href="/#contacto" class="hover:text-blue-600">Contacto</a>
-  </nav>
+    <nav class="flex flex-wrap gap-3">
+      <a href="/#sobre-mi" class="boton-brillo boton-chico">Sobre mí</a>
+      <a href="/#proyectos" class="boton-brillo boton-chico">Proyectos</a>
+      <a href="/#contacto" class="boton-brillo boton-chico">Contacto</a>
+    </nav>
+  </div>
 </header>
